@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 04 — PRD: Spotify HiFi | SkillCraft PM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #21262d;
+    --red: #e5383b; --teal: #00b4d8; --gold: #f4a261; --green: #2ec4b6; --purple: #9d4edd;
+    --text: #e6edf3; --muted: #8b949e; --border: #30363d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 40px 20px; max-width: 1100px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 48px; padding: 40px; border: 1px solid var(--border); background: var(--surface); position: relative; }
+  .header::before { content: 'TASK 04'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--purple); color: white; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; padding: 4px 20px; }
+  .header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,5vw,3.2rem); font-weight: 800; line-height: 1.1; }
+  .header h1 span { color: var(--purple); }
+  .meta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .meta-tag { font-size: 0.75rem; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 4px 12px; }
+  .meta-tag span { color: var(--text); font-weight: 500; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .card { background: var(--surface); border: 1px solid var(--border); padding: 28px; margin-bottom: 28px; }
+  .card p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); }
+  .card p strong { color: var(--text); }
+  .story-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .story-table th { background: var(--surface2); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; text-align: left; border-bottom: 2px solid var(--border); color: var(--purple); }
+  .story-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.88rem; line-height: 1.5; background: var(--surface); vertical-align: top; }
+  .story-table td:first-child { color: var(--muted); font-size: 0.75rem; letter-spacing: 1px; font-weight: 500; white-space: nowrap; }
+  .story-table tr:hover td { background: var(--surface2); }
+  .priority-tag { display: inline-block; font-size: 0.68rem; padding: 2px 8px; border-radius: 2px; font-weight: 600; }
+  .p1 { background: #2a0a0a; color: var(--red); border: 1px solid #4a1a1a; }
+  .p2 { background: #1a180a; color: var(--gold); border: 1px solid #3a320a; }
+  .p3 { background: #0a1a15; color: var(--green); border: 1px solid #1a3a2a; }
+  .req-list { display: grid; gap: 10px; margin-bottom: 28px; }
+  .req-item { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--purple); padding: 16px 20px; display: flex; gap: 16px; }
+  .req-num { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem; color: var(--purple); flex-shrink: 0; min-width: 40px; padding-top: 2px; }
+  .req-text { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+  .req-text strong { color: var(--text); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); padding: 20px; text-align: center; }
+  .kpi-metric { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--purple); }
+  .kpi-label { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .kpi-target { font-size: 0.7rem; color: var(--green); margin-top: 4px; }
+  .wireframe { background: var(--surface); border: 1px solid var(--border); padding: 28px; margin-bottom: 28px; }
+  .wf-title { font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; text-align: center; }
+  .wf-phone { width: 260px; margin: 0 auto; border: 2px solid var(--border); border-radius: 24px; background: #0a0c10; padding: 8px; }
+  .wf-screen { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #0d1117; }
+  .wf-status-bar { background: #0a0c10; height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+  .wf-status-text { font-size: 0.6rem; color: var(--muted); }
+  .wf-nav-bar { background: var(--surface2); padding: 10px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+  .wf-back { width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--muted); }
+  .wf-nav-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; }
+  .wf-section { padding: 14px; }
+  .wf-section-header { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .wf-current-plan { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .wf-plan-name { font-size: 0.8rem; font-weight: 500; }
+  .wf-plan-badge { font-size: 0.6rem; background: #1a180a; color: var(--gold); border: 1px solid #3a320a; padding: 2px 6px; border-radius: 2px; }
+  .wf-upgrade-btn { background: linear-gradient(135deg, var(--purple), #7b2fd4); color: white; border: none; border-radius: 6px; padding: 11px 14px; width: 100%; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; text-align: center; margin-bottom: 10px; cursor: pointer; }
+  .wf-price { text-align: center; font-size: 0.7rem; color: var(--muted); margin-bottom: 14px; }
+  .wf-price span { color: var(--purple); font-weight: 600; }
+  .wf-feature-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .wf-feature-icon { width: 26px; height: 26px; border-radius: 6px; background: #160a20; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+  .wf-feature-text { font-size: 0.75rem; }
+  .wf-feature-sub { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+  @media(max-width:768px){ .kpi-grid { grid-template-columns:1fr 1fr; } .story-table { font-size:0.8rem; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Product Requirements<br><span>Document (PRD)</span></h1>
+  <div class="meta-row">
+    <div class="meta-tag">Feature: <span>Spotify HiFi Audio</span></div>
+    <div class="meta-tag">Owner: <span>PM Track — SkillCraft</span></div>
+    <div class="meta-tag">Status: <span>Draft v1.0</span></div>
+    <div class="meta-tag">Date: <span>June 2025</span></div>
+  </div>
+</div>
+
+<div class="section-title">1. Purpose & Overview</div>
+<div class="card">
+  <p><strong>What:</strong> Spotify HiFi delivers lossless, CD-quality music streaming (FLAC/ALAC, 16-bit 44.1kHz minimum) to subscribers who demand higher fidelity than standard 320kbps streaming.</p><br>
+  <p><strong>Why:</strong> Spotify is the only major streaming platform without lossless audio — a known competitive gap against Apple Music, Tidal, and Amazon Music HD. Audiophiles actively leave Spotify for this reason. Closing this gap captures a high-value, high-retention subscriber segment.</p><br>
+  <p><strong>Who:</strong> Audiophiles, musicians, sound engineers, and discerning music listeners who pay for Premium but consider switching for audio quality reasons.</p>
+</div>
+
+<div class="section-title">2. User Stories</div>
+<table class="story-table">
+  <thead><tr><th>Role</th><th>Story</th><th>Acceptance Criteria</th><th>P</th></tr></thead>
+  <tbody>
+    <tr><td>MUSIC LOVER</td><td>I want to toggle HiFi on/off so I can choose quality vs. data usage.</td><td>Toggle in Settings > Audio Quality; applies immediately without restart.</td><td><span class="priority-tag p1">P1</span></td></tr>
+    <tr><td>AUDIOPHILE</td><td>I want to see the current bitrate while listening to verify HiFi is active.</td><td>Bitrate indicator shown in Now Playing when HiFi is enabled.</td><td><span class="priority-tag p1">P1</span></td></tr>
+    <tr><td>FREE USER</td><td>I want to learn about HiFi benefits so I can decide to upgrade.</td><td>HiFi upsell card shown in settings and premium comparison page.</td><td><span class="priority-tag p2">P2</span></td></tr>
+    <tr><td>PREMIUM USER</td><td>I want a seamless upgrade to HiFi so I can start listening immediately.</td><td>Upgrade in ≤3 taps; HiFi playback starts within 5 seconds of activation.</td><td><span class="priority-tag p1">P1</span></td></tr>
+    <tr><td>COMMUTER</td><td>I want per-network quality settings so I don't burn mobile data on HiFi.</td><td>Separate settings for WiFi and Mobile Data; defaults to High on mobile.</td><td><span class="priority-tag p2">P2</span></td></tr>
+    <tr><td>SOUND ENGINEER</td><td>I want HiFi track discovery to find studio masters easily.</td><td>HiFi badge on track rows; filterable HiFi playlist collection.</td><td><span class="priority-tag p3">P3</span></td></tr>
+  </tbody>
+</table>
+
+<div class="section-title">3. Functional Requirements</div>
+<div class="req-list">
+  <div class="req-item"><div class="req-num">FR-01</div><div class="req-text"><strong>Lossless Streaming:</strong> Stream audio at minimum 16-bit / 44.1kHz FLAC. Optional 24-bit / 96kHz for compatible tracks.</div></div>
+  <div class="req-item"><div class="req-num">FR-02</div><div class="req-text"><strong>Audio Quality Toggle:</strong> Users can switch between Normal, High, and HiFi quality in Settings > Audio Quality.</div></div>
+  <div class="req-item"><div class="req-num">FR-03</div><div class="req-num-text"></div><div class="req-text"><strong>Subscription Gate:</strong> HiFi is gated behind HiFi tier. Non-HiFi users see an upgrade modal when enabling.</div></div>
+  <div class="req-item"><div class="req-num">FR-04</div><div class="req-text"><strong>HiFi Indicator:</strong> Visual HiFi badge displayed in Now Playing and on track listings where lossless audio is available.</div></div>
+  <div class="req-item"><div class="req-num">FR-05</div><div class="req-text"><strong>Offline Downloads:</strong> HiFi subscribers can download tracks in lossless format. Download size estimate shown before download.</div></div>
+  <div class="req-item"><div class="req-num">FR-06</div><div class="req-text"><strong>Network-Aware Fallback:</strong> On connections &lt;2 Mbps, app auto-falls back to High quality and notifies the user. Manual override available.</div></div>
+</div>
+
+<div class="section-title">4. Success Metrics (KPIs)</div>
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-metric">10%</div><div class="kpi-label">HiFi Adoption Rate</div><div class="kpi-target">Target: 3 months post-launch</div></div>
+  <div class="kpi-card"><div class="kpi-metric">+18%</div><div class="kpi-label">Premium → HiFi Upgrade Conversion</div><div class="kpi-target">vs. standard Premium trial</div></div>
+  <div class="kpi-card"><div class="kpi-metric">&lt;0.5%</div><div class="kpi-label">HiFi Monthly Churn</div><div class="kpi-target">vs. 2.1% overall avg</div></div>
+  <div class="kpi-card"><div class="kpi-metric">4.5★</div><div class="kpi-label">In-app Feature Rating</div><div class="kpi-target">Based on in-app prompts</div></div>
+  <div class="kpi-card"><div class="kpi-metric">95%</div><div class="kpi-label">Lossless Streaming Uptime</div><div class="kpi-target">SLA for HiFi infrastructure</div></div>
+  <div class="kpi-card"><div class="kpi-metric">&lt;30s</div><div class="kpi-label">Free → HiFi Upgrade Time</div><div class="kpi-target">End-to-end flow target</div></div>
+</div>
+
+<div class="section-title">5. Wireframe — HiFi Upgrade Screen</div>
+<div class="wireframe">
+  <div class="wf-title">Basic Wireframe — Mobile (iOS / Android)</div>
+  <div class="wf-phone">
+    <div class="wf-screen">
+      <div class="wf-status-bar"><span class="wf-status-text">9:41</span><span class="wf-status-text">●●● WiFi 🔋</span></div>
+      <div class="wf-nav-bar"><div class="wf-back">←</div><div class="wf-nav-title">Audio Quality</div></div>
+      <div class="wf-section">
+        <div class="wf-section-header">Current Plan</div>
+        <div class="wf-current-plan">
+          <div><div class="wf-plan-name">Spotify Premium</div><div style="font-size:0.65rem;color:var(--muted);margin-top:2px">320kbps Ogg Vorbis</div></div>
+          <div class="wf-plan-badge">ACTIVE</div>
+        </div>
+        <div class="wf-upgrade-btn">⬆ Upgrade to Spotify HiFi</div>
+        <div class="wf-price">From <span>₹299/month</span> · Cancel anytime</div>
+        <div class="wf-section-header">HiFi includes</div>
+        <div class="wf-feature-row"><div class="wf-feature-icon">🎶</div><div><div class="wf-feature-text">Lossless FLAC Audio</div><div class="wf-feature-sub">16-bit / 44.1kHz — CD Quality</div></div></div>
+        <div class="wf-feature-row"><div class="wf-feature-icon">📊</div><div><div class="wf-feature-text">Live Bitrate Display</div><div class="wf-feature-sub">Real-time kbps while listening</div></div></div>
+        <div class="wf-feature-row"><div class="wf-feature-icon">📥</div><div><div class="wf-feature-text">Lossless Downloads</div><div class="wf-feature-sub">Full quality offline</div></div></div>
+        <div class="wf-feature-row"><div class="wf-feature-icon">🔷</div><div><div class="wf-feature-text">HiFi Track Badges</div><div class="wf-feature-sub">Spot lossless tracks in library</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
